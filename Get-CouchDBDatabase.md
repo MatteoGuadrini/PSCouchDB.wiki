@@ -62,5 +62,5 @@
 
     -------------------------- EXAMPLE 1 --------------------------
 
-    PS C:\>New-CouchDBDatabase -Database example -Authorization "admin:passw0rd"
+    PS C:\>Get-CouchDBDatabase -Database example -Authorization "admin:passw0rd"
 ```
