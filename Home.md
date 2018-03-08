@@ -6,3 +6,5 @@ _Complex is better than complicated_
 [Philosophy](Philosophy)
 
 [Cmdlet](cmdlet)
+
+[Permission](Permission)
