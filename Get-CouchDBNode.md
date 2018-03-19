@@ -1,65 +1,66 @@
-**NOME**
+**NAME**
 
     Get-CouchDBNode
 
-**RIEPILOGO**
+**SYNOPSIS**
 
     Get server nodes.
 
 
-**SINTASSI**
+**SYNTAX**
 ```powershell
     Get-CouchDBNode [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Authorization] <String>]
     [<CommonParameters>]
 ```
 
-**DESCRIZIONE**
+
+**DESCRIPTION**
 
     Get server nodes of CouchDB.
 
 
-**PARAMETRI**
+**PARAMETERS**
 
     -Server <String>
 
-        Obbligatorio?                false
-        Posizione?                   1
-        Valore predefinito
-        Accettare input da pipeline?    false
-        Accettare caratteri jolly?   false
+        Required?                    false
+        Position?                    1
+        Default value
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
 
     -Port <Int32>
 
-        Obbligatorio?                false
-        Posizione?                   2
-        Valore predefinito                0
-        Accettare input da pipeline?    false
-        Accettare caratteri jolly?   false
+        Required?                    false
+        Position?                    2
+        Default value                0
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
 
     -Database <String>
 
-        Obbligatorio?                false
-        Posizione?                   3
-        Valore predefinito                _membership
-        Accettare input da pipeline?    false
-        Accettare caratteri jolly?   false
+        Required?                    false
+        Position?                    3
+        Default value                _membership
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
 
     -Authorization <String>
 
-        Obbligatorio?                false
-        Posizione?                   4
-        Valore predefinito
-        Accettare input da pipeline?    false
-        Accettare caratteri jolly?   false
+        Required?                    false
+        Position?                    4
+        Default value
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
 
     <CommonParameters>
-        Il cmdlet supporta i parametri comuni: Verbose, Debug,
+        This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer, PipelineVariable e OutVariable. Per ulteriori informazioni, vedere
-        about_CommonParameters (https://go.microsoft.com/fwlink/?LinkID=113216).
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
 
 ```powershell
-    -------------------------- ESEMPIO 1 --------------------------
+    -------------------------- EXAMPLE 1 --------------------------
 
     PS C:\>Get-CouchDBNode -Authorization "admin:passw0rd"
 ```
