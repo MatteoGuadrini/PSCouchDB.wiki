@@ -1,90 +1,76 @@
 **NAME**
 
-    Set-CouchDBAdmin
-
+    Get-CouchDBAdmin
+    
 **SYNOPSIS**
 
-    Reset password of admin user.
-
-
+    Get an admin user.
+    
+    
 **SYNTAX**
 ```powershell
-    Set-CouchDBAdmin [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Node] <String>] [[-Userid]
-    <String>] [[-Password] <String>] [[-Authorization] <String>] [<CommonParameters>]
-```
-
+    Get-CouchDBAdmin [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Node] <String>] 
+    [[-Authorization] <String>] [<CommonParameters>]
+```    
+    
 **DESCRIPTION**
 
-    Reset password of CouchDB admin user.
-
+    Get a CouchDB admin user.
+    
 
 **PARAMETERS**
 
     -Server <String>
-
+        
         Required?                    false
         Position?                    1
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -Port <Int32>
-
+        
         Required?                    false
         Position?                    2
         Default value                0
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -Database <String>
-
+        
         Required?                    false
         Position?                    3
         Default value                _node
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -Node <String>
-
+        
         Required?                    false
         Position?                    4
         Default value                couchdb@localhost
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Userid <String>
-
+        
+    -Authorization <String>
+        
         Required?                    false
         Position?                    5
-        Default value                $(throw "Please specify the admin username.")
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Password <String>
-
-        Required?                    false
-        Position?                    6
-        Default value                $(throw "Please specify a password for username $Userid")
-        Accept pipeline input?       false
-        Accept wildcard characters?  false
-
-    -Authorization <String>
-
-        Required?                    false
-        Position?                    7
-        Default value
-        Accept pipeline input?       false
-        Accept wildcard characters?  false
-
+        
     <CommonParameters>
         This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer, PipelineVariable, and OutVariable. For more information, see
-        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216).
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216). 
+    
 
-```powershell
+    
 
+```powershell  
     -------------------------- EXAMPLE 1 --------------------------
-
-    PS C:\>Set-CouchDBAdmin -Userid test_user -Authorization "admin:passw0rd"
-```
+    
+    PS C:\>Get-CouchDBAdmin -Authorization "admin:password"
+```    
