@@ -1,89 +1,94 @@
 **NAME**
 
     Remove-CouchDBDatabase
-
+    
 **SYNOPSIS**
 
     Remove a database.
-
-
+    
+    
 **SYNTAX**
 ```powershell
-    Remove-CouchDBDatabase [[-Server] <Object>] [[-Port] <Object>] [[-Database] <Object>] [[-Authorization] <Object>]
+    Remove-CouchDBDatabase [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Authorization] <String>] 
     [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
-```
-
+```    
+    
 **DESCRIPTION**
 
     Remove a CouchDB database.
+    
 
+**PARAMETERS**
 
-PARAMETERS
-    -Server <Object>
-
+    -Server <String>
+        
         Required?                    false
         Position?                    1
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Port <Object>
-
+        
+    -Port <Int32>
+        
         Required?                    false
         Position?                    2
-        Default value
+        Default value                0
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Database <Object>
-
+        
+    -Database <String>
+        
         Required?                    false
         Position?                    3
         Default value                $(throw "Please specify the database name.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Authorization <Object>
-
+        
+    -Authorization <String>
+        
         Required?                    false
         Position?                    4
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -Force [<SwitchParameter>]
-
+        
         Required?                    false
         Position?                    named
         Default value                False
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -WhatIf [<SwitchParameter>]
-
+        
         Required?                    false
         Position?                    named
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     -Confirm [<SwitchParameter>]
-
+        
         Required?                    false
         Position?                    named
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     <CommonParameters>
         This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer, PipelineVariable, and OutVariable. For more information, see
-        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216). 
+    
 
+    
 ```powershell
-
+    
     -------------------------- EXAMPLE 1 --------------------------
-
-    PS C:\>Remove-CouchDBDatabase -Database example -Authorization "admin:passw0rd"
+    
+    PS C:\>Remove-CouchDBDatabase -Database test -Authorization "admin:password"
+    
 ```
+    
