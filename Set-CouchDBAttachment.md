@@ -1,91 +1,91 @@
 **NAME**
 
     Set-CouchDBAttachment
-
+    
 **SYNOPSIS**
 
     Modify attachment.
-
-
+    
+    
 **SYNTAX**
 ```powershell
-    Set-CouchDBAttachment [[-Server] <Object>] [[-Port] <Object>] [[-Database] <Object>] [[-Document] <Object>]
-    [[-Revision] <Object>] [[-Attachment] <Object>] [[-Authorization] <Object>] [<CommonParameters>]
-```
-
+    Set-CouchDBAttachment [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Document] <String>] 
+    [[-Revision] <String>] [[-Attachment] <String>] [[-Authorization] <String>] [<CommonParameters>]
+```    
+    
 **DESCRIPTION**
 
     Modify attachment from CouchDB document.
-
+    
 
 **PARAMETERS**
 
-    -Server <Object>
-
+    -Server <String>
+        
         Required?                    false
         Position?                    1
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Port <Object>
-
+        
+    -Port <Int32>
+        
         Required?                    false
         Position?                    2
-        Default value
+        Default value                0
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Database <Object>
-
+        
+    -Database <String>
+        
         Required?                    false
         Position?                    3
         Default value                $(throw "Please specify the database name.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Document <Object>
-
+        
+    -Document <String>
+        
         Required?                    false
         Position?                    4
         Default value                $(throw "Please specify the document id.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Revision <Object>
-
+        
+    -Revision <String>
+        
         Required?                    false
         Position?                    5
         Default value                $(throw "Please specify the revision id.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Attachment <Object>
-
+        
+    -Attachment <String>
+        
         Required?                    false
         Position?                    6
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
-    -Authorization <Object>
-
+        
+    -Authorization <String>
+        
         Required?                    false
         Position?                    7
-        Default value
+        Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
-
+        
     <CommonParameters>
         This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer, PipelineVariable, and OutVariable. For more information, see
-        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
+        OutBuffer, PipelineVariable, and OutVariable. For more information, see 
+        about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216). 
+    
 
-
-```powershell
-
+```powershell    
     -------------------------- EXAMPLE 1 --------------------------
-
-    PS C:\>Set-CouchDBAttachment -Database example -Document "001" -Attachment test.html -revision 2-6489403392303992300 -Authorization "admin:passw0rd"
+    
+    PS C:\>Set-CouchDBAttachment -Database test -Document "001" -Attachment C:\test.html -Authorization 
+    "admin:password"
 ```
