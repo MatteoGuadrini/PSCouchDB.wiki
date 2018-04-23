@@ -1,21 +1,21 @@
 **NAME**
 
-    Set-CouchDBConfiguration
+    Set-CouchDBReplication
     
 **SYNOPSIS**
 
-    Set element configuration.
+    Modify database replication.
     
     
 **SYNTAX**
 ```powershell
-    Set-CouchDBConfiguration [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Node] <String>] 
-    [[-Element] <String>] [[-Key] <String>] [[-Value] <String>] [[-Authorization] <String>] [<CommonParameters>]
+    Set-CouchDBReplication [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Document] <String>] 
+    [[-Revision] <String>] [-Continuous] [[-Authorization] <String>] [<CommonParameters>]
 ```    
     
 **DESCRIPTION**
 
-    Set element configuration of CouchDB.
+    Modify database of CouchDB .
     
 
 **PARAMETERS**
@@ -40,46 +40,38 @@
         
         Required?                    false
         Position?                    3
-        Default value                _node
+        Default value                _replicator
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
-    -Node <String>
+    -Document <String>
         
         Required?                    false
         Position?                    4
-        Default value                couchdb@localhost
+        Default value                $(throw "Please specify the document id.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
-    -Element <String>
+    -Revision <String>
         
         Required?                    false
         Position?                    5
-        Default value                $(throw "Please specify an element.")
+        Default value                $(throw "Please specify the revision id.")
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
-    -Key <String>
+    -Continuous [<SwitchParameter>]
         
         Required?                    false
-        Position?                    6
-        Default value                $(throw "Please specify a key of element $Element")
-        Accept pipeline input?       false
-        Accept wildcard characters?  false
-        
-    -Value <String>
-        
-        Required?                    false
-        Position?                    7
-        Default value                $(throw "Please specify a value of key $Key")
+        Position?                    named
+        Default value                False
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
     -Authorization <String>
         
         Required?                    false
-        Position?                    8
+        Position?                    6
         Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
@@ -94,6 +86,6 @@
 ```powershell    
     -------------------------- EXAMPLE 1 --------------------------
     
-    PS C:\>Set-CouchDBConfiguration -Element attachments -Key compression_level -Value 10 -Authorization 
-    "admin:password"
+    PS C:\>Set-CouchDBReplication -Document replica_id1 -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Continuous 
+    -Authorization "admin:password"
 ```
