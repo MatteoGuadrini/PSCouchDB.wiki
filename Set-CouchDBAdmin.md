@@ -1,21 +1,21 @@
 **NAME**
 
-    Get-CouchDBAdmin
+    Set-CouchDBAdmin
     
 **SYNOPSIS**
 
-    Get an admin user.
+    Reset password of admin user.
     
     
 **SYNTAX**
 ```powershell
-    Get-CouchDBAdmin [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Node] <String>] 
-    [[-Authorization] <String>] [<CommonParameters>]
+    Set-CouchDBAdmin [[-Server] <String>] [[-Port] <Int32>] [[-Database] <String>] [[-Node] <String>] [[-Userid] 
+    <String>] [[-Password] <SecureString>] [[-Authorization] <String>] [<CommonParameters>]
 ```    
     
 **DESCRIPTION**
 
-    Get a CouchDB admin user.
+    Reset password of CouchDB admin user.
     
 
 **PARAMETERS**
@@ -52,10 +52,26 @@
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
-    -Authorization <String>
+    -Userid <String>
         
         Required?                    false
         Position?                    5
+        Default value                $(throw "Please specify the admin username.")
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -Password <SecureString>
+        
+        Required?                    false
+        Position?                    6
+        Default value                $(throw "Please specify a password for username $Userid")
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -Authorization <String>
+        
+        Required?                    false
+        Position?                    7
         Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false
@@ -67,10 +83,11 @@
         about_CommonParameters (https:/go.microsoft.com/fwlink/?LinkID=113216). 
     
 
-    
-
-```powershell  
+```powershell    
     -------------------------- EXAMPLE 1 --------------------------
     
-    PS C:\>Get-CouchDBAdmin -Authorization "admin:password"
+    PS C:\>$password = "password" | ConvertTo-SecureString -AsPlainText -Force
+    
+    Set-CouchDBAdmin -Userid test_user -Password $password -Authorization "admin:password"
 ```    
+    
