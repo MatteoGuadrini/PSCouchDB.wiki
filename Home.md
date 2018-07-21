@@ -4,7 +4,9 @@
 
 [Cmdlet](cmdlet)
 
-[Database operation](Database)
+[Database operations](Database)
+
+[Document operations](Document)
 
 [Permission](Permission)
 
