@@ -11,6 +11,30 @@ For modify our document, run this cmdlet:
 $data = '{"name":"Ford", "surname":"Prefect"}'
 Set-CouchDBDocument -Database test -Document "001" -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Data $data -Authorization "admin:passw0rd"
 ```
+### Attach file in a document
+To attach a file to a document, just do this:
+```powershell
+New-CouchDBAttachment -Database test -Document "001" -Attachment C:\42.txt -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Authorization "admin:passw0rd"
+```
+### Get attached file
+To take the contents of an attachment, run this:
+```powershell
+Get-CouchDBAttachment -Database test -Document "001" -Attachment 42.txt -Authorization "admin:passw0rd"
+```
+or save attached file:
+```powershell
+Get-CouchDBAttachment -Database test -Document "001" -Attachment 42.txt -OutFile C:\hitchhiker.txt -Authorization "admin:passw0rd"
+```
+### Modify an attached file
+To change or replace the attachment, run this:
+```powershell
+Set-CouchDBAttachment -Database test -Document "001" -Attachment C:\43.html -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Authorization "admin:passw0rd"
+```
+### Remove an attached file
+To delete an attachment, run this:
+```powershell
+Remove-CouchDBAttachment -Database test -Document "001" -Attachment 43.txt -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Authorization "admin:passw0rd"
+```
 ## Get the document
 Now, get it:
 ```powershell
