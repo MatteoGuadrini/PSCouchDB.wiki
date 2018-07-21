@@ -36,7 +36,7 @@ Get-CouchDBDatabase -Database test -Authorization "read_user:read_password"
 ## Revoke permission
 If you wanted to remove the permissions on a database, run this cmdlet:
 ```powershell
-Revoke-CouchDBDocument -Database test -Authorization "admin:password"
+Revoke-CouchDBDatabasePermission -Database test -Authorization "admin:password"
 ```
 
 ## Delete a read user
