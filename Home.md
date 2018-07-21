@@ -4,8 +4,8 @@
 
 [Cmdlet](cmdlet)
 
+[Database operation](Database)
+
 [Permission](Permission)
 
 [Replication](Replication)
-
-[Database operation](Database)
