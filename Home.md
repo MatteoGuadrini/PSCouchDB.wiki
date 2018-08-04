@@ -4,6 +4,8 @@
 
 [Cmdlet](cmdlet)
 
+[Class](class)
+
 [Database operations](Database)
 
 [Document operations](Document)
