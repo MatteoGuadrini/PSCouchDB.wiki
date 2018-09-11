@@ -45,3 +45,127 @@ SetStable           Method     void SetStable(System.Object bool)
 SetStale            Method     void SetStale()
 ToString            Method     string ToString()
 ```
+
+## Build a query
+Build a query is simple, run this:
+```powershell
+using module PSCouchDB
+$query = New-Object PSCouchDBQuery
+```
+Verify our object:
+```powershell
+$query.GetType()
+
+IsPublic IsSerial Name                                     BaseType
+-------- -------- ----                                     --------
+True     False    PSCouchDBQuery                           System.Object
+```
+
+### Work with selector
+A CouchDB query is interpreted by Mango engine, so must have some elements. *Selector* is first our element which allows to have a search criterion.
+#### Add selector
+Add one or more selector is easy; use `AddSelector` method:
+```powershell
+$query.AddSelector('key', 'value')
+```
+where the search criterion and its exact `key` and your `value`. Now, to verify our query, just get the json, with this method `GetNativeQuery`:
+```powershell
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "key":  "value"
+                 },
+    "update":  true
+}
+```
+This means that by applying the query we will search all the documents in the database that have `key` equal to `value`.
+#### Remove selector
+If we were wrong to enter the values, it will be enough to remove them and then insert them again:
+```powershell
+$query.RemoveSelector('key')
+$query.AddSelector('answer', 42)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  42
+                 },
+    "update":  true
+}
+```
+#### Replace selector
+Instead if we were wrong to enter only the value of our search key, just do a replace, using the ReplaceSelector method:
+```powershell
+$query.ReplaceSelector('answer', 43)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### Limit and Skip
+If the search result were to return millions of lines, we might need to set a `limit` or to `skip` th and line. Run this for set limit and / or skip:
+```powershell
+$query.SetLimit(5)
+$query.SetSkip(1)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "limit":  5,
+    "skip":  1,
+    "update":  true
+}
+```
+### Sort
+To add a sort criterion, use the `AddSortAsc` method for ascending and` AddSortDesc` for the descendant:
+```powershell
+$query.AddSortAsc('answer')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "sort":  [
+                 {
+                     "answer":  "asc"
+                 }
+             ],
+    "limit":  5,
+    "skip":  1,
+    "update":  true
+}
+```
+or this:
+```powershell
+$query.AddSortDesc('answer')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "sort":  [
+                 {
+                     "answer":  "desc"
+                 }
+             ],
+    "limit":  5,
+    "skip":  1,
+    "update":  true
+}
+```
+To reset the sort, just remove sorting with this:
+```powershell
+$query.RemoveSort()
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "limit":  5,
+    "skip":  1,
+    "update":  true
+}
+```
