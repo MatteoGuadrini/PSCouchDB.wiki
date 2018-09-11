@@ -90,4 +90,11 @@
     
     Set-CouchDBDocument -Database test -Document "001" -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Data $data 
     -Authorization "admin:password"
+
+    -------------------------- EXAMPLE 2 --------------------------
+    
+    PS C:\>$data = @{"album"="...and justice for all", "band"="Metallica"}
+    
+    Set-CouchDBDocument -Database test -Document "001" -Revision "2-4705a219cdcca7c72aac4f623f5c46a8" -Data $data 
+    -Authorization "admin:password"
 ```    
