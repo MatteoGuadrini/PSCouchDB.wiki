@@ -83,5 +83,11 @@
     PS C:\>$data = '{"name":"Jhon", "surname":"Lennon"}'
     
     New-CouchDBDocument -Database test -Document "001" -Data $data -Authorization "admin:password"
+
+-------------------------- EXAMPLE 2 --------------------------
+    
+    PS C:\>$data = @{"name"="Jhon", "surname"="Lennon"}
+    
+    New-CouchDBDocument -Database test -Document "001" -Data $data -Authorization "admin:password"
     
 ```    
