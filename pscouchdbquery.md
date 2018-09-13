@@ -119,6 +119,18 @@ $query.GetNativeQuery()
     "update":  true
 }
 ```
+Instead to remove them, run:
+```powershell
+$query.limit = $null
+$query.skip = $null
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
 ### Sort
 To add a sort criterion, use the `AddSortAsc` method for ascending and` AddSortDesc` for the descendant:
 ```powershell
@@ -133,8 +145,6 @@ $query.GetNativeQuery()
                      "answer":  "asc"
                  }
              ],
-    "limit":  5,
-    "skip":  1,
     "update":  true
 }
 ```
@@ -151,8 +161,6 @@ $query.GetNativeQuery()
                      "answer":  "desc"
                  }
              ],
-    "limit":  5,
-    "skip":  1,
     "update":  true
 }
 ```
@@ -164,8 +172,373 @@ $query.GetNativeQuery()
     "selector":  {
                      "answer":  43
                  },
-    "limit":  5,
-    "skip":  1,
     "update":  true
 }
+```
+### Fields
+`Fields` are the values that return from the query. To add them run:
+```powershell
+$query.AddFields('_id')
+$query.AddFields('_rev')
+$query.AddFields('answer')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "fields":  [
+                   "_id",
+                   "_rev",
+                   "answer"
+               ],
+    "update":  true
+}
+```
+To remove all `fields`, run this:
+```powershell
+$query.RemoveFields()
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### Indexies
+To configure indexes created previously (see `help New-CouchDBIndex`) in our query, just run this cmdlet:
+```powershell
+$query.AddIndexies('myindex')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "use_index":  [
+                      "myindex"
+                  ],
+    "update":  true
+}
+```
+and this to remove it:
+```powershell
+$query.RemoveIndexies()
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### ReadQuorum
+For setting `ReadQuorum` run this:
+```powershell
+$query.SetReadQuorum(2)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "r":  2,
+    "update":  true
+}
+```
+and remove it:
+```powershell
+$query.r = $null
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### Bookmark
+To configure bookmarks created previously in our query, just run this cmdlet:
+```powershell
+$query.SetBookmark('mybookmark')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "bookmark":  "mybookmark",
+    "update":  true
+}
+```
+and remove it:
+```powershell
+$query.bookmark = $null
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### Update, Stable and Stale
+For disabling `update` query mode, run this cmdlet:
+```powershell
+$query.DisableUpdate()
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  false
+}
+```
+and re-enable:
+```powershell
+$query.update = $true
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+For enabling `stable` properties run this:
+```powershell
+$query.SetStable($true) #or $query.SetStable(1)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "stable":  true,
+    "update":  true
+}
+```
+and disable:
+```powershell
+$query.SetStable($false) #or $query.SetStable(0)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+`stale` properties, basically sets `update` to false and` stable` to true. See here:
+```powershell
+$query.SetStale()
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "stale":  "ok",
+    "stable":  true,
+    "update":  false
+}
+```
+To set up our query as it was before, run this:
+```powershell
+$query.update = $true
+$query.stable = $false
+$query.stale = $null
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### ExecutionStat
+For return execution statistic, just enable it like this:
+```powershell
+$query.SetExecutionStat($true) #or $query.SetExecutionStat(1)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "execution_stats":  true,
+    "update":  true
+}
+```
+and disabling:
+```powershell
+$query.SetExecutionStat($false) #or $query.SetExecutionStat(0)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+### Selector Operators
+The `selector operators` that can be used are the following: `$lt,$lte,$eq,$ne,$gte,$gt,$exists,$type,$in,$nin,$size,$mod,$regex`.
+The method `AddSelectorOperator` works in two ways: by specifying only the operator, so it will be applied to all the selector; by specifying the selector and the value that you want to associate.
+#### $lt,$lte,$eq,$ne,$gte,$gt
+With the current query, we can search for all documents that have the `answer` key **equal** to the` 43` value. This means that the implicit operator used is `$eq`.
+Test this:
+```powershell
+$query.AddSelectorOperator('$eq')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  {
+                                    "$eq":  43
+                                }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+The `AddSelectorOperator` method append operators at the designated `selector`:
+```powershell
+$query.AddSelectorOperator('$lt')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  {
+                                    "$lt":  {
+                                                "$eq":  43
+                                            }
+                                }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+For restore selector to origin, remove and add selector again:
+```powershell
+$query.RemoveSelector('answer')
+$query.AddSelector('answer',43)
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  43
+                 },
+    "update":  true
+}
+```
+The other operators shown above work in the same way
+#### $exists,$type,$in,$nin,$size,$mod
+With these operators we must also specify the selector we want and its value. For example:
+```powershell
+$query.AddSelectorOperator('$exists','answer','true')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  {
+                                    "$exists":  true
+                                }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+or this:
+```powershell
+$query.RemoveSelector('answer')
+$query.AddSelector('answer',43)
+$query.AddSelectorOperator('$type','answer','string')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "answer":  {
+                                    "$type":  "string"
+                                }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+or again:
+```powershell
+$query.RemoveSelector('answer')
+$query.AddSelector('answer',43)
+$query.AddSelector('name','Arthur')
+$query.AddSelector('planet',@('heart','magrathea'))
+$query.AddSelectorOperator('$in','planet','magrathea')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "planet":  {
+                                    "$in":  [
+                                                "magrathea"
+                                            ]
+                                },
+                     "name":  "Arthur",
+                     "answer":  43
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+and again:
+```powershell
+$query.RemoveSelector('answer')
+$query.RemoveSelector('name')
+$query.RemoveSelector('planet')
+$query.AddSelector('answer',43)
+$query.AddSelector('name','Arthur')
+$query.AddSelector('planet',@('heart','magrathea'))
+$query.AddSelectorOperator('$nin','planet','vogsphere')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "name":  "Arthur",
+                     "planet":  {
+                                    "$nin":  [
+                                                 "vogsphere"
+                                             ]
+                                },
+                     "answer":  43
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+or apply operator for all `selector`:
+```powershell
+# reset Depth for GetNativeQuery()
+$query.Depth = 0
+$query.RemoveSelector('answer')
+$query.RemoveSelector('name')
+$query.RemoveSelector('planet')
+$query.AddSelector('answer',43)
+$query.AddSelector('name','Arthur')
+$query.AddSelector('planet',@('heart','magrathea'))
+$query.AddSelectorOperator('$in')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "name":  {
+                                  "$in":  [
+                                              "Arthur"
+                                          ]
+                              },
+                     "planet":  {
+                                    "$in":  [
+                                                "heart",
+                                                "magrathea"
+                                            ]
+                                },
+                     "answer":  {
+                                    "$in":  [
+                                                43
+                                            ]
+                                }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
 ```
