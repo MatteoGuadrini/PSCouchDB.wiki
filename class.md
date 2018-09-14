@@ -1,3 +1,3 @@
 ## List of classes
-[PSCouchDBQuery](pscouchdbquery)
-[PSCouchDBDesignDoc](pscouchdbdesigndoc)
+* [PSCouchDBQuery](pscouchdbquery)
+* [PSCouchDBDesignDoc](pscouchdbdesigndoc)
