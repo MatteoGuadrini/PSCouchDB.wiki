@@ -542,3 +542,96 @@ $query.GetNativeQuery()
 Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
 ...
 ```
+#### $regex
+CouchDB support regular expression (BRE and ERE); now try with an example:
+```powershell
+$query.RemoveSelector('answer')
+$query.RemoveSelector('name')
+$query.RemoveSelector('planet')
+$query.AddSelector('answer',43)
+$query.AddSelector('name','Arthur')
+$query.AddSelector('planet',@('heart','magrathea'))
+$query.AddSelectorOperator('$regex','name','^[Aa]r{1}[th]{2}.r$')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "name":  {
+                                  "$regex":  "^[Aa]r{1}[th]{2}.r$"
+                              },
+                     "planet":  [
+                                    "heart",
+                                    "magrathea"
+                                ],
+                     "answer":  43
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+### Logical operators
+PSCouchDBQuery object support logical operators; these are the allowed operators: `$and`,`$or`,`$not`,`$nor`,`$all`,`$elemMatch`,`$allMatch`.
+#### $and,$or,$not,$nor
+With method `AddLogicalOperator` logical conditions can be added. Try this:
+```powershell
+$query.RemoveSelector('answer')
+$query.RemoveSelector('name')
+$query.RemoveSelector('planet')
+$query.AddSelector('answer',43)
+$query.AddSelector('name','Arthur')
+$query.AddSelector('planet',@('heart','magrathea'))
+$query.AddLogicalOperator('$or')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "$or":  [
+                                 {
+                                     "name":  "Arthur"
+                                 },
+                                 {
+                                     "planet":  [
+                                                    "heart",
+                                                    "magrathea"
+                                                ]
+                                 },
+                                 {
+                                     "answer":  43
+                                 }
+                             ]
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+#### $all,$elemMatch,$allMatch
+With these logical operators, return a single or all matches. An example:
+```powershell
+$query.RemoveSelector('$or')
+$query.AddSelector('name','Arthur')
+$query.AddLogicalOperator('$elemMatch')
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "$elemMatch":  {
+                                        "name":  "Arthur"
+                                    }
+                 },
+    "update":  true
+}
+Find-CouchDBDocuments -Database test -Find $query.GetNativeQuery()
+...
+```
+### Native query format (Mango)
+To receive the object in native format (Mango query) use the `GetNativeQuery` method, as previously seen:
+```powershell
+$query.GetNativeQuery()
+{
+    "selector":  {
+                     "$elemMatch":  {
+                                        "name":  "Arthur"
+                                    }
+                 },
+    "update":  true
+}
+```
